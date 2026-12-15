@@ -39,7 +39,7 @@ Then visit `http://localhost:8000/`.
 ### 1. Update `.plan`
 Edit the `NOW (.plan)` block inside `index.html` (marked with `EDIT .PLAN`).
 
-### 2. Add a Quick Experiment (Tier 1 — 2 minutes)
+### 2. Add a Quick Experiment (Tier 1 - 2 minutes)
 Open `index.html`, find `ADD A PROJECT`, and duplicate one `<details class="exp-item">` block.
 Set `data-status` to one of:
 - `running`
@@ -59,9 +59,6 @@ cp _templates/note-template.html notes/002-my-topic.html
 ```
 Fill in the memo metadata and numbered sections, then add a new `<li class="memo-row">` at the top of `LAB NOTEBOOK` in `index.html` (and optionally in `rss.xml`).
 
-### 5. Add Your External Links
-Uncomment and fill in your GitHub / email / social links inside `SEE ALSO` in `index.html`.
-
 ## Deploying
 
-Every link is relative and every asset is static — upload the directory as-is to GitHub Pages, Cloudflare Pages, Netlify, nginx, Caddy, or any static web host.
+Every link is relative and every asset is static.
