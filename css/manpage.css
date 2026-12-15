@@ -1,0 +1,704 @@
+/* ====================================================================
+   ELE.CODES — Living UNIX Manual & Lab Notebook
+   Shared stylesheet: Baby Blue Paper (Light) & Baby Blue CRT (Dark).
+   Pure vanilla CSS. Zero frameworks, zero build step, print-ready.
+   ==================================================================== */
+
+@layer reset, base, layout, components, print;
+
+@layer reset {
+  html, body, h1, h2, h3, p, ul, ol, dl, dt, dd, pre, figure, blockquote {
+    margin: 0;
+    padding: 0;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    --bg-page: light-dark(#eef7fd, #0b141c);
+    --bg-surface: light-dark(#dff0fb, #12202d);
+    --bg-surface-strong: light-dark(#cde6f7, #192c3e);
+    --bg-pager: light-dark(#132b40, #89cff0);
+    --text-pager: light-dark(#c8e7fb, #0b141c);
+
+    --text-main: light-dark(#102436, #d8eefc);
+    --text-muted: light-dark(#3f607d, #82b3d6);
+    --accent: light-dark(#176396, #89cff0);
+    --link: light-dark(#145d8f, #a6dcfa);
+    --border: light-dark(#9ecae8, #26445d);
+    --border-strong: light-dark(#5b9ed1, #5592bd);
+    --baby-blue: #89cff0;
+
+    --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --measure: 74ch;
+  }
+
+  html {
+    scroll-padding-block-start: 2rem;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 0.87rem + 0.18vw, 0.99rem);
+    line-height: 1.68;
+    padding-block: 1rem 4.25rem;
+    padding-inline: 1rem;
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  code {
+    background: var(--bg-surface);
+    padding: 0.06em 0.32em;
+    border: 1px solid var(--border);
+    font-size: 0.92em;
+  }
+
+  pre code {
+    background: transparent;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+  }
+
+  kbd {
+    display: inline-block;
+    padding: 0.04rem 0.35rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    font-size: 0.85em;
+    line-height: 1.3;
+  }
+
+  ::selection {
+    background-color: var(--baby-blue);
+    color: #0b141c;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer layout {
+  .page-frame {
+    max-inline-size: calc(var(--measure) + 15rem);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, var(--measure));
+    gap: 1.25rem 2.25rem;
+    align-items: start;
+    justify-content: center;
+  }
+
+  .top-utility {
+    grid-column: 1 / -1;
+    max-inline-size: var(--measure);
+    inline-size: 100%;
+    justify-self: end;
+  }
+
+  .toc-rail {
+    position: sticky;
+    inset-block-start: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding-inline-end: 0.75rem;
+    border-inline-end: 1px dashed var(--border);
+  }
+
+  .man-column {
+    min-inline-size: 0;
+  }
+
+  .page-frame:not(:has(> .toc-rail)) {
+    grid-template-columns: minmax(0, var(--measure));
+  }
+
+  .page-frame:not(:has(> .toc-rail)) .top-utility {
+    justify-self: stretch;
+  }
+
+  @media (max-width: 68rem) {
+    .page-frame {
+      grid-template-columns: minmax(0, var(--measure));
+    }
+
+    .top-utility {
+      justify-self: stretch;
+    }
+
+    .toc-rail {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    background: var(--text-main);
+    color: var(--bg-page);
+    padding: 0.4rem 0.75rem;
+    font-weight: 700;
+    z-index: 200;
+  }
+
+  /* Top Utility Header */
+  .top-utility {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px dashed var(--border);
+    font-size: 0.84rem;
+  }
+
+  .top-nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+  }
+
+  .top-nav-list a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .utility-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .cmd-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem;
+    min-block-size: 2rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+
+  .cmd-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cmd-btn[aria-pressed="true"] {
+    background: light-dark(#176396, #89cff0);
+    color: light-dark(#eef7fd, #0b141c);
+    border-color: light-dark(#176396, #89cff0);
+    font-weight: 700;
+  }
+
+  /* Left-Hand Contents Rail */
+  .toc-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-block-end: 0.65rem;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .toc-list a {
+    color: var(--text-muted);
+    text-decoration: none;
+    display: block;
+    padding-block: 0.1rem;
+  }
+
+  .toc-list a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .toc-divider {
+    margin-block: 0.85rem;
+    border: 0;
+    border-block-start: 1px dashed var(--border);
+  }
+
+  .toc-meta {
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+
+  /* Running Manpage Header & Footer */
+  .man-running {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .man-running-top {
+    margin-block-end: 1.35rem;
+  }
+
+  .man-running-bottom {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .man-h1 {
+    font-size: clamp(1.18rem, 1.05rem + 0.55vw, 1.42rem);
+    font-weight: 700;
+    color: var(--accent);
+    margin-block-end: 1.45rem;
+    line-height: 1.3;
+  }
+
+  .man-subtitle {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-block-start: 0.2rem;
+  }
+
+  /* Manual Sections */
+  .man-section {
+    margin-block-end: 2rem;
+  }
+
+  .man-section > h2 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-block-end: 0.6rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .sec-anchor {
+    color: var(--border-strong);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.88em;
+  }
+
+  .sec-anchor:hover {
+    color: var(--accent);
+  }
+
+  .man-body {
+    padding-inline-start: clamp(0.6rem, 3.5vw, 3rem);
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  /* Code / Synopsis / ASCII Boxes */
+  .code-block {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    overflow-x: auto;
+    font-size: 0.89rem;
+    line-height: 1.5;
+  }
+
+  .ascii-box {
+    background: var(--bg-surface);
+    border-inline-start: 3px solid var(--accent);
+    border-block: 1px solid var(--border);
+    border-inline-end: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  /* RFC / Memo Metadata Header Block */
+  .rfc-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.35rem 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    font-size: 0.86rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .rfc-meta div {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .rfc-meta dt {
+    color: var(--text-muted);
+    min-inline-size: 9ch;
+  }
+
+  .rfc-meta dd {
+    font-weight: 700;
+  }
+
+  /* CLI Flag Filter Row */
+  .flag-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  .flag-label {
+    color: var(--text-muted);
+    margin-inline-end: 0.25rem;
+  }
+
+  /* Expandable Experiment Cards (<details>) */
+  .exp-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .exp-item {
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+
+  .exp-item summary {
+    list-style: none;
+    padding: 0.62rem 0.85rem;
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .exp-item summary::before {
+    content: "[+]";
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .exp-item[open] > summary::before {
+    content: "[-]";
+  }
+
+  .exp-item summary:hover {
+    background: var(--bg-surface-strong);
+  }
+
+  .exp-name {
+    font-weight: 700;
+  }
+
+  .exp-flag {
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  .exp-time {
+    margin-inline-start: auto;
+    font-size: 0.79rem;
+    color: var(--text-muted);
+  }
+
+  .exp-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .exp-item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .exp-item::details-content {
+      transition: block-size 0.22s ease, content-visibility 0.22s ease allow-discrete;
+    }
+  }
+
+  .exp-content {
+    padding: 0.65rem 0.95rem 0.9rem 2.75rem;
+    border-block-start: 1px dashed var(--border);
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.91rem;
+  }
+
+  .exp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
+    font-size: 0.85rem;
+  }
+
+  .empty-msg {
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+    padding: 0.7rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  /* Lab Notebook List */
+  .memo-list {
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .memo-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 1rem;
+    padding-block-end: 0.65rem;
+    border-block-end: 1px dashed var(--border);
+  }
+
+  .memo-row:last-child {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  .memo-date {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .memo-summary {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  /* Definition, Bullet & Checklist Lists */
+  .man-dl {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .man-dl dt {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .man-dl dd {
+    padding-inline-start: 1.5rem;
+  }
+
+  .man-ul {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .checklist {
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .checklist li::before {
+    content: "[ ] ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .checklist li.done::before {
+    content: "[x] ";
+  }
+
+  .man-callout {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .man-callout strong {
+    color: var(--accent);
+  }
+
+  .see-also-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+
+  /* Bottom less-style Pager Bar */
+  .pager-bar {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    background: var(--bg-pager);
+    color: var(--text-pager);
+    font-size: 0.8rem;
+    padding: 0.38rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    z-index: 50;
+  }
+
+  .pager-status {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pager-help-btn {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    padding: 0.1rem 0.5rem;
+    min-block-size: 1.7rem;
+    cursor: pointer;
+    font-size: 0.78rem;
+  }
+
+  .pager-help-btn:hover {
+    opacity: 0.82;
+  }
+
+  /* Native <dialog> Keyboard Shortcuts Card */
+  dialog.keys-dialog {
+    background: var(--bg-page);
+    color: var(--text-main);
+    border: 2px solid var(--border-strong);
+    padding: 1.25rem;
+    inline-size: min(92vw, 28rem);
+    margin: auto;
+    font-family: var(--font-mono);
+  }
+
+  dialog.keys-dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+
+  .keys-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block-end: 0.65rem;
+    margin-block-end: 0.85rem;
+    border-block-end: 1px dashed var(--border);
+  }
+
+  .keys-head h2 {
+    font-size: 0.98rem;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .keys-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-block-end: 1rem;
+  }
+
+  .keys-table th,
+  .keys-table td {
+    text-align: start;
+    padding: 0.35rem 0.4rem;
+    border-block-end: 1px dashed var(--border);
+  }
+
+  .keys-table th {
+    color: var(--accent);
+    inline-size: 8ch;
+  }
+
+  .keys-foot {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@layer print {
+  @media print {
+    body {
+      background: #ffffff;
+      color: #000000;
+      padding: 0;
+      font-size: 10pt;
+    }
+
+    .top-utility,
+    .toc-rail,
+    .pager-bar,
+    .flag-bar,
+    .sec-anchor {
+      display: none !important;
+    }
+
+    .page-frame {
+      display: block;
+    }
+
+    .exp-item {
+      break-inside: avoid;
+    }
+  }
+}

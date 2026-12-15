@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>ele.codes — Living UNIX Manual &amp; Lab Notebook</title>
+    <link>https://ele.codes/</link>
+    <description>Small odd side projects and occasional RFC-style engineering notes.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 15 Dec 2026 19:45:00 GMT</lastBuildDate>
+
+    <item>
+      <title>MEMO-001(5) — The Two-Hour Rule for Personal Websites</title>
+      <link>https://ele.codes/notes/001-two-hour-rule.html</link>
+      <guid>https://ele.codes/notes/001-two-hour-rule.html</guid>
+      <pubDate>Tue, 15 Dec 2026 19:45:00 GMT</pubDate>
+      <description>Why a zero-build HTML site gets updated and a framework portfolio gathers dust.</description>
+    </item>
+
+    <item>
+      <title>PACKET-CHIRP(1) — Acoustic Modem Text Toy (Planned)</title>
+      <link>https://ele.codes/projects/packet-chirp.html</link>
+      <guid>https://ele.codes/projects/packet-chirp.html</guid>
+      <pubDate>Tue, 15 Dec 2026 19:45:00 GMT</pubDate>
+      <description>Initial spec and signal pipeline sketch for encoding short text notes into acoustic modem chirps via Web Audio.</description>
+    </item>
+  </channel>
+</rss>

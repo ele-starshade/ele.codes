@@ -1,0 +1,150 @@
+<!--
+  ====================================================================
+   LAB NOTEBOOK TEMPLATE — Copy to notes/002-<slug>.html
+   1. Replace MEMO-002(5) / title / date below.
+   2. Add a <li class="memo-row"> at the top of LAB NOTEBOOK in ../index.html.
+   3. Optional: add an <item> to ../rss.xml.
+  ====================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MEMO-002(5) — Short summary of this lab note.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("ele-codes-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (_) {}
+  </script>
+  <title>MEMO-002(5) — Note Title | ele.codes</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/manpage.css">
+</head>
+<body data-manpage="memo-002(5)">
+  <a href="#man-main" class="skip-link visually-hidden">Skip to memo content</a>
+
+  <div class="page-frame">
+    <header class="top-utility">
+      <nav aria-label="Primary">
+        <ul class="top-nav-list">
+          <li><a href="../index.html">&larr; ele(7)</a></li>
+          <li><a href="../index.html#experiments">experiments</a></li>
+          <li><a href="../index.html#notebook">notebook</a></li>
+        </ul>
+      </nav>
+      <div class="utility-actions">
+        <button type="button" id="scheme-toggle" class="cmd-btn">CRT (Dark)</button>
+      </div>
+    </header>
+
+    <aside class="toc-rail" aria-label="Memo sections">
+      <p class="toc-title">MEMO-002(5)</p>
+      <nav aria-label="In-page sections">
+        <ul class="toc-list">
+          <li><a href="#s1">1. SECTION ONE</a></li>
+          <li><a href="#s2">2. SECTION TWO</a></li>
+          <li><a href="#see-also">SEE ALSO</a></li>
+        </ul>
+      </nav>
+      <hr class="toc-divider">
+      <p class="toc-meta">
+        <a href="../index.html">&larr; Back to ele(7)</a>
+      </p>
+    </aside>
+
+    <div class="man-column">
+      <div class="man-running man-running-top" aria-hidden="true">
+        <span>MEMO-002(5)</span>
+        <span>Ele Lab Notebook</span>
+        <span>MEMO-002(5)</span>
+      </div>
+
+      <main id="man-main" tabindex="-1">
+        <h1 class="man-h1">
+          MEMO-002(5) &mdash; Note Title
+          <span class="man-subtitle">Short subtitle or context</span>
+        </h1>
+
+        <dl class="rfc-meta">
+          <div><dt>MEMO:</dt><dd>002</dd></div>
+          <div><dt>AUTHOR:</dt><dd>Ele</dd></div>
+          <div><dt>DATE:</dt><dd>YYYY-MM-DD</dd></div>
+          <div><dt>STATUS:</dt><dd>Informational</dd></div>
+        </dl>
+
+        <section class="man-section" id="s1" aria-labelledby="h-s1">
+          <h2 id="h-s1">1. SECTION ONE <a class="sec-anchor" href="#s1" aria-label="Link to section 1">&sect;</a></h2>
+          <div class="man-body">
+            <p>
+              Write freely here. Keep it as short as two paragraphs or as long as you like.
+            </p>
+          </div>
+        </section>
+
+        <section class="man-section" id="s2" aria-labelledby="h-s2">
+          <h2 id="h-s2">2. SECTION TWO <a class="sec-anchor" href="#s2" aria-label="Link to section 2">&sect;</a></h2>
+          <div class="man-body">
+            <div class="man-callout">
+              <strong>NOTE:</strong> Optional callout box for key takeaways or rules of thumb.
+            </div>
+            <p>
+              Wrap up with thoughts, links, or open questions.
+            </p>
+          </div>
+        </section>
+
+        <section class="man-section" id="see-also" aria-labelledby="h-see">
+          <h2 id="h-see">SEE ALSO <a class="sec-anchor" href="#see-also" aria-label="Link to SEE ALSO section">&sect;</a></h2>
+          <div class="man-body">
+            <ul class="see-also-list">
+              <li><a href="../index.html">ele(7)</a></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer class="man-running man-running-bottom">
+        <span>ele.codes</span>
+        <span>Lab Notebook</span>
+        <span>MEMO-002(5)</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="pager-bar" aria-label="Manual pager status">
+    <span class="pager-status" id="pager-status">Manual page memo-002(5)  line 1  (TOP)</span>
+    <button type="button" class="pager-help-btn" id="open-keys-btn">? Keys</button>
+  </div>
+
+  <dialog id="keys-dialog" class="keys-dialog" closedby="any" aria-labelledby="keys-title">
+    <div class="keys-head">
+      <h2 id="keys-title">Pager Key Bindings (less-style)</h2>
+      <form method="dialog">
+        <button type="submit" class="cmd-btn" aria-label="Close keyboard shortcuts">&times;</button>
+      </form>
+    </div>
+    <table class="keys-table">
+      <caption class="visually-hidden">Available keyboard shortcuts</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd></th><td>Scroll down</td></tr>
+        <tr><th scope="row"><kbd>k</kbd></th><td>Scroll up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd></th><td>Jump to top of manual</td></tr>
+        <tr><th scope="row"><kbd>G</kbd></th><td>Jump to bottom of manual</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>Toggle Paper (Light) / CRT (Dark)</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>Open this help card</td></tr>
+        <tr><th scope="row"><kbd>Esc</kbd></th><td>Close dialog</td></tr>
+      </tbody>
+    </table>
+    <form method="dialog" class="keys-foot">
+      <button type="submit" class="cmd-btn">Close</button>
+    </form>
+  </dialog>
+
+  <script src="../js/manpage.js" defer></script>
+</body>
+</html>

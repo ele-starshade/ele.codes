@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="4" fill="#0b141c"/>
+  <rect x="2" y="2" width="28" height="28" rx="2.5" fill="none" stroke="#89cff0" stroke-width="2"/>
+  <text x="16" y="22" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#89cff0">E7</text>
+</svg>

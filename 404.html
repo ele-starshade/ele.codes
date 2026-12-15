@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("ele-codes-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (_) {}
+  </script>
+  <title>ENOENT(2) — No Manual Entry Found | ele.codes</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/manpage.css">
+</head>
+<body data-manpage="enoent(2)">
+  <div class="page-frame">
+    <header class="top-utility">
+      <nav aria-label="Primary">
+        <ul class="top-nav-list">
+          <li><a href="./index.html">&larr; Return to ele(7)</a></li>
+        </ul>
+      </nav>
+      <div class="utility-actions">
+        <button type="button" id="scheme-toggle" class="cmd-btn">CRT (Dark)</button>
+      </div>
+    </header>
+
+    <div class="man-column">
+      <div class="man-running man-running-top" aria-hidden="true">
+        <span>ENOENT(2)</span>
+        <span>HTTP 404</span>
+        <span>ENOENT(2)</span>
+      </div>
+
+      <main id="man-main" tabindex="-1">
+        <h1 class="man-h1">
+          ENOENT(2) &mdash; No Manual Entry Found
+          <span class="man-subtitle">Exit status 404</span>
+        </h1>
+
+        <section class="man-section" aria-labelledby="h-diag">
+          <h2 id="h-diag">DIAGNOSTICS</h2>
+          <div class="man-body">
+            <pre class="code-block" role="region" aria-label="Manual lookup error" tabindex="0"><code>$ man requested-page
+No manual entry for requested-page.
+See 'ele(7)' for available experiments and lab notes.</code></pre>
+            <p>
+              The page you asked for doesn't exist, was shelved, or never left the workbench.
+            </p>
+            <p>
+              <a href="./index.html">&larr; Back to ELE(7) Front Page</a>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="man-running man-running-bottom">
+        <span>ele.codes</span>
+        <span>Exit 404</span>
+        <span>ENOENT(2)</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="pager-bar" aria-label="Manual pager status">
+    <span class="pager-status" id="pager-status">Manual page enoent(2)  line 1  (END)</span>
+    <button type="button" class="pager-help-btn" id="open-keys-btn">? Keys</button>
+  </div>
+
+  <dialog id="keys-dialog" class="keys-dialog" closedby="any" aria-labelledby="keys-title">
+    <div class="keys-head">
+      <h2 id="keys-title">Pager Key Bindings (less-style)</h2>
+      <form method="dialog">
+        <button type="submit" class="cmd-btn" aria-label="Close keyboard shortcuts">&times;</button>
+      </form>
+    </div>
+    <table class="keys-table">
+      <caption class="visually-hidden">Available keyboard shortcuts</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>t</kbd></th><td>Toggle Paper (Light) / CRT (Dark)</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>Open this help card</td></tr>
+        <tr><th scope="row"><kbd>Esc</kbd></th><td>Close dialog</td></tr>
+      </tbody>
+    </table>
+    <form method="dialog" class="keys-foot">
+      <button type="submit" class="cmd-btn">Close</button>
+    </form>
+  </dialog>
+
+  <script src="./js/manpage.js" defer></script>
+</body>
+</html>

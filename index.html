@@ -1,0 +1,340 @@
+<!--
+  ====================================================================
+   ______ _      ______   _____ ____  _____  ______  _____
+  |  ____| |    |  ____| / ____/ __ \|  __ \|  ____|/ ____|
+  | |__  | |    | |__   | |   | |  | | |  | | |__  | (___
+  |  __| | |    |  __|  | |   | |  | | |  | |  __|  \___ \
+  | |____| |____| |____ | |___| |__| | |__| | |____ ____) |
+  |______|______|______(_)_____\____/|_____/|______|_____/
+
+   ELE(7) — Living UNIX Manual & Lab Notebook
+   Hand-coded vanilla HTML + CSS + tiny optional JS.
+   Zero frameworks. Zero build steps. Zero tracking.
+   Press '?' for less-style keyboard shortcuts.
+  ====================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ele.codes — Living UNIX Manual & Lab Notebook of a Principal Software Engineer building small, quirky side projects.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("ele-codes-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (_) {}
+  </script>
+  <title>ELE(7) — Personal Engineering Manual | ele.codes</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="ele.codes" href="./rss.xml">
+  <link rel="stylesheet" href="./css/manpage.css">
+</head>
+<body data-manpage="ele(7)">
+  <a href="#man-main" class="skip-link visually-hidden">Skip to manual content</a>
+
+  <div class="page-frame">
+    <header class="top-utility">
+      <nav aria-label="Primary">
+        <ul class="top-nav-list">
+          <li><a href="./index.html" aria-current="page">ele(7)</a></li>
+          <li><a href="#experiments">experiments</a></li>
+          <li><a href="#notebook">notebook</a></li>
+          <li><a href="./rss.xml">rss(5)</a></li>
+        </ul>
+      </nav>
+      <div class="utility-actions">
+        <button type="button" id="scheme-toggle" class="cmd-btn">CRT (Dark)</button>
+      </div>
+    </header>
+
+    <aside class="toc-rail" aria-label="Manual sections">
+      <p class="toc-title">Sections</p>
+      <nav aria-label="In-page sections">
+        <ul class="toc-list">
+          <li><a href="#name">NAME</a></li>
+          <li><a href="#synopsis">SYNOPSIS</a></li>
+          <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#now">NOW (.plan)</a></li>
+          <li><a href="#experiments">EXPERIMENTS</a></li>
+          <li><a href="#notebook">LAB NOTEBOOK</a></li>
+          <li><a href="#environment">ENVIRONMENT</a></li>
+          <li><a href="#exit-status">EXIT STATUS</a></li>
+          <li><a href="#bugs">BUGS</a></li>
+          <li><a href="#see-also">SEE ALSO</a></li>
+        </ul>
+      </nav>
+      <hr class="toc-divider">
+      <p class="toc-meta">
+        0 frameworks<br>
+        Press <kbd>?</kbd> for keys<br>
+        Press <kbd>t</kbd> for theme
+      </p>
+    </aside>
+
+    <div class="man-column">
+      <div class="man-running man-running-top" aria-hidden="true">
+        <span>ELE(7)</span>
+        <span>Personal Engineering Manual</span>
+        <span>ELE(7)</span>
+      </div>
+
+      <main id="man-main" tabindex="-1">
+        <h1 class="man-h1">
+          ELE(7) &mdash; ele.codes
+          <span class="man-subtitle">Living UNIX Manual &amp; Lab Notebook</span>
+        </h1>
+
+        <section class="man-section" id="name" aria-labelledby="h-name">
+          <h2 id="h-name">NAME <a class="sec-anchor" href="#name" aria-label="Link to NAME section">&sect;</a></h2>
+          <div class="man-body">
+            <p>
+              <strong>ele</strong> &mdash; Principal Software Engineer, longtime tinkerer,
+              builder of small odd side projects, bespoke solution finder.
+            </p>
+          </div>
+        </section>
+
+        <section class="man-section" id="synopsis" aria-labelledby="h-synopsis">
+          <h2 id="h-synopsis">SYNOPSIS <a class="sec-anchor" href="#synopsis" aria-label="Link to SYNOPSIS section">&sect;</a></h2>
+          <div class="man-body">
+            <pre class="code-block" role="region" aria-label="Command synopsis" tabindex="0"><code>ele [--role=principal-swe] [--experience=25+yrs]
+    [--free-time=scarce] [experiment | memo ...]</code></pre>
+          </div>
+        </section>
+
+        <section class="man-section" id="description" aria-labelledby="h-desc">
+          <h2 id="h-desc">DESCRIPTION <a class="sec-anchor" href="#description" aria-label="Link to DESCRIPTION section">&sect;</a></h2>
+          <div class="man-body">
+            <p>
+              <strong>ele</strong> has been writing software for 25+ years, back from
+              the days when web pages were hand-coded, loaded in a blink, and invited anyone
+              curious to hit the <code>View Source</code> option.
+            </p>
+            <p>
+              By day, <strong>ele</strong> works full time as a Principal Software Engineer.
+              Because day-job herding microservices, untangling edge cases, and surviving calendar invites
+              keeps weekdays busy, personal coding happens in irregular bursts: small standalone tools,
+              weird browser toys, half-finished experiments, and short engineering memos.
+            </p>
+            <p>
+              This site deliberately avoids AI chatbot prompt boxes, pop-up banners, and heavy
+              front-end frameworks. Plain semantic HTML, honest hyperlinks, and minimal bytes
+              have aged better than everything invented to replace them.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             EDIT .PLAN: Update these 3-4 lines whenever your focus shifts
+             ============================================================ -->
+        <section class="man-section" id="now" aria-labelledby="h-now">
+          <h2 id="h-now">NOW (.plan) <a class="sec-anchor" href="#now" aria-label="Link to NOW section">&sect;</a></h2>
+          <div class="man-body">
+            <pre class="ascii-box" role="region" aria-label="Current finger plan status" tabindex="0"><code>$ finger ele@ele.codes
+Login: ele                       Role: Principal Software Engineer
+Updated: 2026-12-15              Experience: 25+ years
+
+Plan:
+  * Launching ele.codes as a zero-build UNIX manual &amp; lab notebook
+  * Prototyping packet-chirp(1) — acoustic modem notes in Web Audio
+  * Carving out occasional spare hours for small, quirky builds</code></pre>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ADD A PROJECT:
+             1. Copy a <details class="exp-item"> block below.
+             2. Set data-status to: running | planned | half-baked | toy | shelved
+             3. Optional: copy _templates/project-template.html into projects/
+                for a full dedicated man(1) page and link to it.
+             ============================================================ -->
+        <section class="man-section" id="experiments" aria-labelledby="h-exp">
+          <h2 id="h-exp">EXPERIMENTS <a class="sec-anchor" href="#experiments" aria-label="Link to EXPERIMENTS section">&sect;</a></h2>
+          <div class="man-body">
+            <p>
+              Personal builds, toys, and workbench prototypes. Expand any entry for notes,
+              or open its dedicated manual page where available.
+            </p>
+
+            <div class="flag-bar" role="group" aria-label="Filter experiments by status flag">
+              <span class="flag-label">Filter:</span>
+              <button type="button" class="cmd-btn" data-flag-filter="all" aria-pressed="true">--all</button>
+              <button type="button" class="cmd-btn" data-flag-filter="running" aria-pressed="false">--running</button>
+              <button type="button" class="cmd-btn" data-flag-filter="planned" aria-pressed="false">--planned</button>
+              <button type="button" class="cmd-btn" data-flag-filter="half-baked" aria-pressed="false">--half-baked</button>
+              <button type="button" class="cmd-btn" data-flag-filter="shelved" aria-pressed="false">--shelved</button>
+            </div>
+            <div class="visually-hidden" aria-live="polite" id="filter-status"></div>
+
+            <div class="exp-list">
+              <details class="exp-item" data-status="running" open>
+                <summary>
+                  <span class="exp-name">ele-codes(7)</span>
+                  <span class="exp-flag">--running</span>
+                  <span class="exp-time">ongoing</span>
+                </summary>
+                <div class="exp-content">
+                  <p>
+                    This very website. Hand-coded static HTML, one shared baby-blue CSS
+                    stylesheet (Paper Light + CRT Dark), and ~100 lines of optional
+                    <code>less</code>-style pager JavaScript. Zero frameworks, zero build step.
+                  </p>
+                  <div class="exp-links">
+                    <span>HTML + CSS + Vanilla JS</span>
+                    <span>View Source is the build system</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="exp-item" data-status="planned" open>
+                <summary>
+                  <span class="exp-name">packet-chirp(1)</span>
+                  <span class="exp-flag">--planned</span>
+                  <span class="exp-time">on the bench</span>
+                </summary>
+                <div class="exp-content">
+                  <p>
+                    Upcoming browser toy: encode short text snippets into 1990s acoustic
+                    modem chirps via Web Audio so two machines can whisper notes across a desk
+                    without Wi-Fi.
+                  </p>
+                  <div class="exp-links">
+                    <a href="./projects/packet-chirp.html">Read spec &amp; bench notes: packet-chirp(1) &rarr;</a>
+                    <span>Vanilla JS / Web Audio</span>
+                  </div>
+                </div>
+              </details>
+
+              <p id="exp-empty" class="empty-msg" hidden>No experiments tagged with that flag yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ADD A LAB NOTE:
+             1. Copy _templates/note-template.html into notes/002-slug.html
+             2. Add a new <li class="memo-row"> at the top of the list below.
+             ============================================================ -->
+        <section class="man-section" id="notebook" aria-labelledby="h-notes">
+          <h2 id="h-notes">LAB NOTEBOOK <a class="sec-anchor" href="#notebook" aria-label="Link to LAB NOTEBOOK section">&sect;</a></h2>
+          <div class="man-body">
+            <p>
+              Occasional RFC-style memos and short field notes. No schedule, just written
+              whenever an idea refuses to leave my head.
+            </p>
+            <ul class="memo-list">
+              <li class="memo-row">
+                <span class="memo-date">2026-12-15</span>
+                <div>
+                  <a href="./notes/001-two-hour-rule.html"><strong>MEMO-001(5)</strong> &mdash; The Two-Hour Rule for Personal Websites</a>
+                  <p class="memo-summary">Why a zero-build HTML site gets updated and a framework portfolio gathers dust.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="man-section" id="environment" aria-labelledby="h-env">
+          <h2 id="h-env">ENVIRONMENT <a class="sec-anchor" href="#environment" aria-label="Link to ENVIRONMENT section">&sect;</a></h2>
+          <div class="man-body">
+            <dl class="man-dl">
+              <dt>ROLE</dt>
+              <dd>Principal Software Engineer.</dd>
+              <dt>EXPERIENCE</dt>
+              <dd>25+ years of writing software, breaking things, and fixing them again, before breaking them again.</dd>
+              <dt>SITE_DEPENDENCIES</dt>
+              <dd><code>0</code>. Works straight from disk or any static host.</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="man-section" id="exit-status" aria-labelledby="h-exit">
+          <h2 id="h-exit">EXIT STATUS <a class="sec-anchor" href="#exit-status" aria-label="Link to EXIT STATUS section">&sect;</a></h2>
+          <div class="man-body">
+            <dl class="man-dl">
+              <dt>0</dt>
+              <dd>Visitor found a weird toy, a useful note, or a small grin.</dd>
+              <dt>1</dt>
+              <dd>Visitor got inspired to delete their over-engineered portfolio and write plain HTML.</dd>
+              <dt>130</dt>
+              <dd>Weekend tinkering session interrupted by Monday morning (<code>SIGINT</code>).</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="man-section" id="bugs" aria-labelledby="h-bugs">
+          <h2 id="h-bugs">BUGS <a class="sec-anchor" href="#bugs" aria-label="Link to BUGS section">&sect;</a></h2>
+          <div class="man-body">
+            <ul class="man-ul">
+              <li>Personal commit velocity drops sharply between Monday morning and Friday evening.</li>
+              <li>Occasionally starts experiment N+1 before finishing docs for experiment N.</li>
+              <li>Will happily spend an hour tuning baby-blue contrast ratios on a 10 KB webpage.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             EDIT LINKS: Add your GitHub, Mastodon, email, etc. here
+             ============================================================ -->
+        <section class="man-section" id="see-also" aria-labelledby="h-see">
+          <h2 id="h-see">SEE ALSO <a class="sec-anchor" href="#see-also" aria-label="Link to SEE ALSO section">&sect;</a></h2>
+          <div class="man-body">
+            <ul class="see-also-list">
+              <li><a href="./projects/packet-chirp.html">packet-chirp(1)</a></li>
+              <li><a href="./notes/001-two-hour-rule.html">memo-001(5)</a></li>
+              <li><a href="./rss.xml">rss(5)</a></li>
+              <!-- Uncomment and update with your real links when ready:
+              <li><a href="https://github.com/YOUR-HANDLE">github(1)</a></li>
+              <li><a href="mailto:you@ele.codes">email(1)</a></li>
+              -->
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer class="man-running man-running-bottom">
+        <span>ele.codes</span>
+        <span>Hand-coded HTML + CSS</span>
+        <span>ELE(7)</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Subtle less-style Pager Footer Bar -->
+  <div class="pager-bar" aria-label="Manual pager status">
+    <span class="pager-status" id="pager-status">Manual page ele(7)  line 1  (TOP)</span>
+    <button type="button" class="pager-help-btn" id="open-keys-btn">? Keys</button>
+  </div>
+
+  <!-- Native <dialog> Keyboard Reference -->
+  <dialog id="keys-dialog" class="keys-dialog" closedby="any" aria-labelledby="keys-title">
+    <div class="keys-head">
+      <h2 id="keys-title">Pager Key Bindings (less-style)</h2>
+      <form method="dialog">
+        <button type="submit" class="cmd-btn" aria-label="Close keyboard shortcuts">&times;</button>
+      </form>
+    </div>
+    <table class="keys-table">
+      <caption class="visually-hidden">Available keyboard shortcuts</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd></th><td>Scroll down</td></tr>
+        <tr><th scope="row"><kbd>k</kbd></th><td>Scroll up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd></th><td>Jump to top of manual</td></tr>
+        <tr><th scope="row"><kbd>G</kbd></th><td>Jump to bottom of manual</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>Toggle Paper (Light) / CRT (Dark)</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>Open this help card</td></tr>
+        <tr><th scope="row"><kbd>Esc</kbd></th><td>Close dialog</td></tr>
+      </tbody>
+    </table>
+    <form method="dialog" class="keys-foot">
+      <button type="submit" class="cmd-btn">Close</button>
+    </form>
+  </dialog>
+
+  <script src="./js/manpage.js" defer></script>
+</body>
+</html>
