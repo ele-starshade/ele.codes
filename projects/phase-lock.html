@@ -1,0 +1,231 @@
+<!--
+  ====================================================================
+   PHASE-LOCK(1) — Project Workbench Spec & Lab Log
+   Update status, checklist, and LAB LOG entries as you build it!
+  ====================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="phase-lock(1) — Training DJ beatmatching purely by ear">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("ele-codes-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (_) {}
+  </script>
+  <title>PHASE-LOCK(1) — DJ Beatmatching Trainer | ele.codes</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/manpage.css">
+</head>
+<body data-manpage="phase-lock(1)">
+  <a href="#man-main" class="skip-link visually-hidden">Skip to manual content</a>
+
+  <div class="page-frame">
+    <header class="top-utility">
+      <nav aria-label="Primary">
+        <ul class="top-nav-list">
+          <li><a href="../index.html">&larr; ele(7)</a></li>
+          <li><a href="./phase-lock.html" aria-current="page">phase-lock(1)</a></li>
+          <li><a href="../index.html#notebook">notebook</a></li>
+        </ul>
+      </nav>
+      <div class="utility-actions">
+        <button type="button" id="scheme-toggle" class="cmd-btn">CRT (Dark)</button>
+      </div>
+    </header>
+
+    <aside class="toc-rail" aria-label="Manual sections">
+      <p class="toc-title">PHASE-LOCK(1)</p>
+      <nav aria-label="In-page sections">
+        <ul class="toc-list">
+          <li><a href="#name">NAME</a></li>
+          <li><a href="#synopsis">SYNOPSIS</a></li>
+          <li><a href="#description">DESCRIPTION</a></li>
+          <li><a href="#architecture">ARCHITECTURE</a></li>
+          <li><a href="#checklist">BUILD CHECKLIST</a></li>
+          <li><a href="#lab-log">LAB LOG</a></li>
+          <li><a href="#see-also">SEE ALSO</a></li>
+        </ul>
+      </nav>
+      <hr class="toc-divider">
+      <p class="toc-meta">
+        <a href="../index.html">&larr; Back to ele(7)</a>
+      </p>
+    </aside>
+
+    <div class="man-column">
+      <div class="man-running man-running-top" aria-hidden="true">
+        <span>PHASE-LOCK(1)</span>
+        <span>Ele Workbench</span>
+        <span>PHASE-LOCK(1)</span>
+      </div>
+
+      <main id="man-main" tabindex="-1">
+        <h1 class="man-h1">
+          PHASE-LOCK(1)
+          <span class="man-subtitle">Training DJ beatmatching purely by ear</span>
+        </h1>
+
+        <dl class="rfc-meta">
+          <div><dt>STATUS:</dt><dd>--planned</dd></div>
+          <div><dt>TARGET:</dt><dd>Vanilla JS / Web Audio / Canvas 2D</dd></div>
+          <div><dt>DEPS:</dt><dd>0 packages</dd></div>
+          <div><dt>STARTED:</dt><dd>Dec 2026</dd></div>
+          <div><dt>DEMO:</dt><dd>coming soon...</dd></div>
+        </dl>
+
+        <section class="man-section" id="name" aria-labelledby="h-name">
+          <h2 id="h-name">NAME <a class="sec-anchor" href="#name" aria-label="Link to NAME section">&sect;</a></h2>
+          <div class="man-body">
+            <p>
+              <strong>phase-lock</strong> - train beatmatching purely by ear
+              with two browser decks, hidden tempo drift, and zero visual crutches.
+            </p>
+          </div>
+        </section>
+
+        <section class="man-section" id="synopsis" aria-labelledby="h-synopsis">
+          <h2 id="h-synopsis">SYNOPSIS <a class="sec-anchor" href="#synopsis" aria-label="Link to SYNOPSIS section">&sect;</a></h2>
+          <div class="man-body">
+            <pre class="code-block" role="region" aria-label="Target usage synopsis" tabindex="0"><code>phase-lock [--difficulty=9001] [--genre=funky-house] [--tempo=140] "test me world"</code></pre>
+          </div>
+        </section>
+
+        <section class="man-section" id="description" aria-labelledby="h-desc">
+          <h2 id="h-desc">DESCRIPTION <a class="sec-anchor" href="#description" aria-label="Link to DESCRIPTION section">&sect;</a></h2>
+          <div class="man-body">
+            <p>
+              Beatmatching by ear is a skill all DJs should have, according to the experts.
+              Practicing on your actual decks is fun, but sometimes you cheat and take a peek
+              at the waveform or other hints on the screen. <strong>phase-lock</strong> is
+              a simple browser-based beatmatching helper that doesn't hold your hand. It's also
+              a great springboard into my end goal of making a Rekordbox-lite browser-based
+              DJ suite with simple tools and embedded training to make my own DJ journey
+              more fun and educational.
+            </p>
+            <p>
+              Goal: synthesise every kick, snare, hat, and bassline with procedural vanilla Web Audio. Zero external
+              libraries or audio files and clean modular components for re-use in the future.
+            </p>
+          </div>
+        </section>
+
+        <section class="man-section" id="architecture" aria-labelledby="h-arch">
+          <h2 id="h-arch">ARCHITECTURE <a class="sec-anchor" href="#architecture" aria-label="Link to ARCHITECTURE section">&sect;</a></h2>
+          <div class="man-body">
+            <pre class="ascii-box" role="region" aria-label="Planned DJ beatmatching architecture" tabindex="0"><code>        [ Round Config: genre, base BPM, hidden drift ]
+                              |
+                              v
+      [ OfflineAudioContext: kick, snare, hats, bassline ]
+                  /                         \
+                  v                           v
+        [ Track A Buffer ]          [ Track B Buffer ]
+                |                            |
+                v                            v
+    [ Deck A (Reference) ]       [ Deck B (Cue + Drift) ]
+      playbackRate = 1.0          pitch fader + nudge ~~~~~~+
+        |            \               /           |          ~
+        |             v             v            |          ~
+        |       [ Playhead + BPM Tracker ]       |    ( Your Ears )
+        |                   |                    |          ~
+        |                   v                    |          ~
+        |       [ Reveal: BPM + ms Offset ]      |          ~
+        |                                        |          ~
+        +--------------------+-------------------+          ~
+                              |                             ~
+                              v                             ~
+              [ Mixer: crossfade / split-cue ]              ~
+                              |                             ~
+                              v                             ~
+                [ DynamicsCompressorNode ]                  ~
+                              |                             ~
+                              v                             ~
+                  ( Speakers / Headphones ) ~~~~~~~~~~~~~~~~+</code></pre>
+          </div>
+        </section>
+
+        <section class="man-section" id="checklist" aria-labelledby="h-check">
+          <h2 id="h-check">BUILD CHECKLIST <a class="sec-anchor" href="#checklist" aria-label="Link to BUILD CHECKLIST section">&sect;</a></h2>
+          <div class="man-body">
+            <ul class="checklist">
+              <li class="done">Sketch architecture and overall project</li>
+              <li>Build pattern &amp; voice recipes (Kick, Snare/Clap, Hats, Bassline)</li>
+              <li>Generate and play two distinct stereo decks (A &amp; B)</li>
+              <li>Insert hidden drift, pitch fader and nudging</li>
+              <li>Insert a mixer bus for cross-fading</li>
+              <li>Compute on Reveal: BPM delta and millisecond phase offsets</li>
+              <li>Final tidy and icing on the cake</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ADD LOG ENTRIES: Add new <dt>/<dd> pairs as you work on it -->
+        <section class="man-section" id="lab-log" aria-labelledby="h-log">
+          <h2 id="h-log">LAB LOG <a class="sec-anchor" href="#lab-log" aria-label="Link to LAB LOG section">&sect;</a></h2>
+          <div class="man-body">
+            <dl class="man-dl">
+              <dt>2026-12-25</dt>
+              <dd>Added initial spec and architecture sketch to the workbench. Ready for some evening relaxation.</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="man-section" id="see-also" aria-labelledby="h-see">
+          <h2 id="h-see">SEE ALSO <a class="sec-anchor" href="#see-also" aria-label="Link to SEE ALSO section">&sect;</a></h2>
+          <div class="man-body">
+            <ul class="see-also-list">
+              <li><a href="../index.html">ele(7)</a></li>
+              <li><a href="./packet-chirp.html">packet-chirp(1)</a></li>
+              <li><a href="../notes/001-two-hour-rule.html">memo-001(5)</a></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer class="man-running man-running-bottom">
+        <span>ele.codes</span>
+        <span>Workbench Manual</span>
+        <span>PHASE-LOCK(1)</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="pager-bar" aria-label="Manual pager status">
+    <span class="pager-status" id="pager-status">Manual page phase-lock(1)  line 1  (TOP)</span>
+    <button type="button" class="pager-help-btn" id="open-keys-btn">? Keys</button>
+  </div>
+
+  <dialog id="keys-dialog" class="keys-dialog" closedby="any" aria-labelledby="keys-title">
+    <div class="keys-head">
+      <h2 id="keys-title">Pager Key Bindings (less-style)</h2>
+      <form method="dialog">
+        <button type="submit" class="cmd-btn" aria-label="Close keyboard shortcuts">&times;</button>
+      </form>
+    </div>
+    <table class="keys-table">
+      <caption class="visually-hidden">Available keyboard shortcuts</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>j</kbd></th><td>Scroll down</td></tr>
+        <tr><th scope="row"><kbd>k</kbd></th><td>Scroll up</td></tr>
+        <tr><th scope="row"><kbd>g</kbd></th><td>Jump to top of manual</td></tr>
+        <tr><th scope="row"><kbd>G</kbd></th><td>Jump to bottom of manual</td></tr>
+        <tr><th scope="row"><kbd>t</kbd></th><td>Toggle Paper (Light) / CRT (Dark)</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>Open this help card</td></tr>
+        <tr><th scope="row"><kbd>Esc</kbd></th><td>Close dialog</td></tr>
+      </tbody>
+    </table>
+    <form method="dialog" class="keys-foot">
+      <button type="submit" class="cmd-btn">Close</button>
+    </form>
+  </dialog>
+
+  <script src="../js/manpage.js" defer></script>
+  <script src="../js/theme-toggle.js" defer></script>
+</body>
+</html>
