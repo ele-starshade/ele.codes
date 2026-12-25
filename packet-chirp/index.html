@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="packet-chirp - Encode tiny text notes into acoustic modem chirps via the Web Audio API.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("ele-codes-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (_) {}
+  </script>
+  <title>Packet Chirp</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/manpage.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="container" id="wrapper">
+    <div class="header">
+      <form id="text-play-form">
+        <input class="cmd-input string-input" type="text" maxlength="255" placeholder="Enter string to transmit..." />
+        <button type="submit" class="cmd-btn">Transmit</button>
+        <button type="button" class="cmd-btn" id="listen-button">Listen</button>
+      </form>
+      <div class="button-wrapper">
+        <button type="button" class="cmd-btn" id="debug-mode-button">Debug Mode <span id="debug-mode-span">[Off]</span></button>
+        <button type="button" class="cmd-btn" id="scheme-toggle">CRT (Dark)</button>
+      </div>
+    </div>
+    <main class="main">
+      <div class="input-canvas-background">
+        <canvas id="input-canvas-background"></canvas>
+      </div>
+      <div class="input-canvas-wrapper">
+        <div class="label">Input Monitor</div>
+        <div class="label label--right input-monitor--label" data-state="LISTENING">
+          <span id="input-status">LISTENING</span>
+          <span class="label-spacer" aria-hidden="true"></span>
+          <span id="input-bits">0 bits</span>
+          <span class="label-spacer" aria-hidden="true"></span>
+          <span id="input-baud">20 baud</span>
+          <span class="label-spacer" aria-hidden="true"></span>
+          <span id="input-hz">48 kHz</span>
+        </div>
+        <div class="input-canvas-pitchtime">
+          <canvas id="input-canvas-pitchtime"></canvas>
+        </div>
+        <div class="input-canvas-spectrum">
+          <canvas id="input-canvas-spectrum"></canvas>
+        </div>
+      </div>
+      <div class="message-log">
+        <div class="label">Message Log</div>
+        <ol class="message-log-list" id="message-log-list"></ol>
+      </div>
+      <div class="output-canvas-wrapper">
+        <div class="label">Output Monitor</div>
+        <canvas id="output-canvas"></canvas>
+      </div>
+    </main>
+    <div class="footer">
+      <div><a href="../">back to ele.codes</a></div>
+      <div>licensed under <a href="../LICENSE.txt" target="_blank" rel="noopener noreferrer">MITNC-1.1</a></div>
+    </div>
+  </div>
+
+  <template id="message-log-template">
+    <li class="message-wrapper" data-ok="true">
+      <div class="message-header">
+        <span class="message-log--timestamp">20:04:29</span>
+        <span class="message-log--crc">CRC OK</span>
+      </div>
+      <div class="message-content">
+        Henlo
+      </div>
+      <div class="message-footer">
+        <span class="message-log--byte-length">40 bytes</span>
+      </div>
+    </li>
+  </template>
+
+  <script src="./js/main.js" type="module"></script>
+  <script src="../js/theme-toggle.js" defer></script>
+</body>
+</html>

@@ -1,2 +1,12 @@
+# Site licensed under MITNC-1.1 (see /LICENSE.txt)
+
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Disallow: /
+
 User-agent: *
 Disallow: /_templates/
+

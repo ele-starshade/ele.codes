@@ -73,10 +73,11 @@
         </h1>
 
         <dl class="rfc-meta">
-          <div><dt>STATUS:</dt><dd>--planned</dd></div>
+          <div><dt>STATUS:</dt><dd>--running</dd></div>
           <div><dt>TARGET:</dt><dd>Vanilla JS / Web Audio</dd></div>
           <div><dt>DEPS:</dt><dd>0 packages</dd></div>
-          <div><dt>STARTED:</dt><dd>On the bench</dd></div>
+          <div><dt>STARTED:</dt><dd>ongoing</dd></div>
+          <div><dt>DEMO:</dt><dd><a href="../packet-chirp/index.html">have a play</a></dd></div>
         </dl>
 
         <section class="man-section" id="name" aria-labelledby="h-name">
@@ -93,7 +94,7 @@
         <section class="man-section" id="synopsis" aria-labelledby="h-synopsis">
           <h2 id="h-synopsis">SYNOPSIS <a class="sec-anchor" href="#synopsis" aria-label="Link to SYNOPSIS section">&sect;</a></h2>
           <div class="man-body">
-            <pre class="code-block" role="region" aria-label="Target usage synopsis" tabindex="0"><code>packet-chirp [--baud=45] [--f0=1200Hz] [--f1=2200Hz] "hello world"</code></pre>
+            <pre class="code-block" role="region" aria-label="Target usage synopsis" tabindex="0"><code>packet-chirp [--baud=20] [--f0=1200Hz] [--f1=2200Hz] "hello world"</code></pre>
           </div>
         </section>
 
@@ -139,10 +140,11 @@
           <div class="man-body">
             <ul class="checklist">
               <li class="done">Sketch framing format and carrier frequencies</li>
-              <li>Build Web Audio FSK transmitter (bitstream to tone sequence)</li>
-              <li>Implement Goertzel single-bin frequency detector on mic input</li>
-              <li>Add simple CRC-8 check and sync preamble detection</li>
-              <li>Test desk-to-desk transmission between two laptops</li>
+              <li class="done">Build Web Audio FSK transmitter (bitstream to tone sequence)</li>
+              <li class="done">Implement Goertzel single-bin frequency detector on mic input</li>
+              <li class="done">Add simple CRC-8 check and sync preamble detection</li>
+              <li class="done">Test desk-to-desk transmission between two laptops</li>
+              <li class="done">Final tidy and icing on the cake</li>
             </ul>
           </div>
         </section>
@@ -154,6 +156,18 @@
             <dl class="man-dl">
               <dt>2026-12-15</dt>
               <dd>Added initial spec and signal pipeline sketch to the workbench. Ready for a quiet weekend coding session.</dd>
+              <dt>2026-12-18</dt>
+              <dd>Blasted my ears off with a full-volume 440 Hz sine wave. That's gonna hurt in 5 years.</dd>
+              <dt>2026-12-19</dt>
+              <dd>Got the oscillators and non-harmonic carrier pairs wired up... Look at me, such an audio engineer!</dd>
+              <dt>2026-12-20</dt>
+              <dd>Transmitted my first over-the-air chirp to another mic via speakers... who'da thunk this is how Nasa does it?</dd>
+              <dt>2026-12-21</dt>
+              <dd>Wired up a debug mode so I stop annoying my partner...</dd>
+              <dt>2026-12-22</dt>
+              <dd>Started re-designing the interface to make it all pretty and blue, it's gorgeous!</dd>
+              <dt>2026-12-25</dt>
+              <dd>Spent christmas working on the finishing interface touches, colours on the canvases, and tied a bow on the project.</dd>
             </dl>
           </div>
         </section>
@@ -207,5 +221,6 @@
   </dialog>
 
   <script src="../js/manpage.js" defer></script>
+  <script src="../js/theme-toggle.js" defer></script>
 </body>
 </html>

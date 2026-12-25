@@ -1,0 +1,325 @@
+:root {
+  --green-highlight: light-dark(#538557, #97f09e);
+  --red-highlight: light-dark(#8d5252, #e28383);
+}
+
+* {
+  box-sizing: border-box !important;
+}
+
+html, body {
+  height: 100dvh;
+  padding: 0;
+  margin: 0;
+}
+
+.container {
+  padding-left: 10px;
+  padding-right: 10px;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr; 
+  grid-template-rows: 50px 1fr 50px; 
+  gap: 0px 0px; 
+  grid-template-areas: 
+    "header"
+    "main"
+    "footer"; 
+}
+
+.main {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: grid; 
+  grid-template-columns: 4fr 1fr; 
+  grid-template-rows: 3fr 1fr; 
+  gap: 16px 16px; 
+  grid-template-areas: 
+    "input-canvas message-log"
+    "output-canvas output-canvas"; 
+  grid-area: main; 
+}
+
+.input-canvas-wrapper {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 2fr 1fr;
+  gap: 0px 0px;
+  grid-template-areas:
+    "input-canvas-pitchtime"
+    "input-canvas-spectrum";
+  grid-area: input-canvas;
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.input-canvas-pitchtime {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  grid-area: input-canvas-pitchtime;
+}
+
+.input-canvas-spectrum {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  grid-area: input-canvas-spectrum;
+  border-top: 1px solid var(--border);
+}
+
+.input-canvas-background {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  grid-area: input-canvas;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  min-height: 0;
+  justify-content: space-between;
+}
+
+.footer {
+  grid-area: footer;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  min-height: 0;
+  justify-content: space-between;
+}
+
+.message-log {
+  grid-area: message-log;
+  border: 1px solid var(--border);
+  min-height: 0;
+  position: relative;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  display: flex;
+  overflow: hidden;
+  flex: 1;
+}
+
+
+.output-canvas-wrapper {
+  grid-area: output-canvas;
+  border: 1px solid var(--border);
+  min-height: 0;
+  position: relative;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  display: block;
+  overflow: hidden;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  background: var(--bg-surface-strong);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom-right-radius: 5px;
+  border-top-left-radius: 6px;
+  width: 200px;
+  color: var(--text-main);
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.label--right {
+  top: 0;
+  right: 0;
+  left: auto;
+  width: auto;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 6px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 0px;
+  border-left: 1px solid var(--border);
+  border-right: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.label-spacer::before {
+  content: '-';
+  padding: 0px 5px;
+}
+
+.input-monitor--label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+
+.input-monitor--label[data-state='LISTENING']::before {
+  --state-color: var(--text-muted);
+}
+
+.input-monitor--label[data-state='RECEIVING']::before {
+  --state-color: var(--green-highlight);
+}
+
+.input-monitor--label[data-state='TRANSMITTING']::before {
+  --state-color: var(--red-highlight);
+}
+
+.input-monitor--label[data-state='DECODED']::before {
+  --state-color: var(--green-highlight);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .input-monitor--label[data-state='RECEIVING']::before,
+  .input-monitor--label[data-state='TRANSMITTING']::before {
+    animation: flash 1s ease-in infinite;
+  }
+
+  @keyframes flash {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4
+    }
+  }
+}
+
+.input-monitor--label::before {
+  content: '';
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  vertical-align: middle;
+  background-color: var(--state-color);
+}
+
+.cmd-input {
+  background: var(--bg-page);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  min-block-size: 2rem;
+}
+
+.cmd-input:hover,
+.cmd-input:focus,
+.cmd-input:focus-visible {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 0px;
+  color: var(--accent);
+}
+
+.string-input {
+  width: 800px;
+  max-width: 50%;
+}
+
+canvas {
+  display: block;
+}
+
+/* START MESSAGE LOG LIST */
+.message-wrapper[data-ok='true'] {
+  --status-color: var(--green-highlight);
+}
+
+.message-wrapper[data-ok='false'] {
+  --status-color: var(--red-highlight);
+}
+
+.message-wrapper {
+  border: 1px solid var(--border);
+  background: var(--bg-surface-strong);
+  border-inline-start: 3px solid var(--status-color);
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.message-log-list {
+  padding-top: 60px;
+  overflow-y: auto;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  list-style: none;
+  padding-left: 12px;
+  padding-right: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.message-log-list:empty::before {
+  content: 'Listening for chirps...';
+  color: var(--text-muted);
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  padding: 10px 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.message-log--timestamp {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.message-log--crc {
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid;
+  color: color-mix(var(--text-muted), var(--status-color));
+  border-color: var(--status-color);
+}
+
+.message-content {
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+
+.message-footer {
+  display: flex;
+  justify-content: right;
+  font-size: 0.72rem;
+  padding: 0px 5px;
+  color: var(--text-muted);
+}
+
+/* END MESSAGE LOG LIST */
+
+#input-bits {
+  font-variant-numeric: tabular-nums;
+  min-width: 9ch;
+}
