@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="phase-lock - DJ Beatmatching Trainer">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("ele-codes-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (_) {}
+  </script>
+  <title>Phase Lock</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/manpage.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="container" id="wrapper">
+    <header class="header">
+      <p>Phase Lock - Beatmatching Trainer</p>
+      <div class="button-wrapper">
+        <button type="button" class="cmd-btn" id="scheme-toggle">CRT (Dark)</button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="info">
+        <div class="status">
+          <div class="status-header">
+            <p class="status-header--title">Status</p>
+            <p class="status-header--value" id="status-caption">Waiting</p>
+          </div>
+        </div>
+        <div class="caption">
+          <div class="caption-header">
+            <p class="caption-header--title">Beats per Minute</p>
+            <p class="caption-header--value" id="bpm-caption">-</p>
+          </div>
+          <div class="caption-header">
+            <p class="caption-header--title">Key</p>
+            <p class="caption-header--value" id="key-caption">-</p>
+          </div>
+          <div class="caption-header">
+            <p class="caption-header--title">Genre</p>
+            <p class="caption-header--value" id="genre-caption">-</p>
+          </div>
+          <div class="caption-header">
+            <p class="caption-header--title">Difficulty</p>
+            <p class="caption-header--value" id="difficulty-caption">Easy</p>
+          </div>
+        </div>
+      </div>
+      <div class="waveform-a">
+        <canvas id="waveform-a-canvas"></canvas>
+      </div>
+      <div class="waveform-b">
+        <canvas id="waveform-b-canvas"></canvas>
+      </div>
+      <div class="waveform-veil" id="waveform-veil">
+        <p>BLIND MODE - MATCH BY EAR</p>
+      </div>
+      <div class="controls">
+        <div class="deck-a">
+          <div class="pitch deck-a-pitch">
+            <label class="pitch-slider--label">+6</label>
+            <input class="pitch-slider" disabled type="range" step="0.0005" min="-0.06" max="0.06" value="0">
+            <label class="pitch-slider--label">-6</label>
+          </div>
+          <div class="deck-a-jog">
+            <canvas id="deck-a-jog-canvas"></canvas>
+          </div>
+        </div>
+        <div class="mixer">
+          <div class="mixer-button-wrapper">
+            <button type="button" class="cmd-btn reveal-btn" id="reveal">Play</button>
+            <button type="button" class="cmd-btn split-cue-btn" id="split-cue" aria-pressed="false">Split Cue [Off]</button>
+            <button type="button" class="cmd-btn reset-btn" id="reset">Reset</button>
+          </div>
+          <div class="crossfader-wrapper">
+            <label class="caption-header--title" for="crossfader-input">Crossfader</label>
+            <div class="crossfader">
+              <label>A</label>
+              <input type="range" step="0.01" min="-1" max="1" value="0.00" id="crossfader-input">
+              <label>B</label>
+            </div>
+            <label class="caption-header--value" id="crossfader-value">0.00</label>
+          </div>
+        </div>
+        <div class="deck-b">
+          <div class="deck-b-jog">
+            <canvas id="deck-b-jog-canvas"></canvas>
+          </div>
+          <div class="pitch deck-b-pitch">
+            <label class="pitch-slider--label">+6</label>
+            <input class="pitch-slider" type="range" step="0.0005" min="-0.06" max="0.06" value="0" id="deck-b-pitch-slider">
+            <label class="pitch-slider--label">-6</label>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div><a href="../">back to ele.codes</a></div>
+      <div>licensed under <a href="../LICENSE.txt" target="_blank" rel="noopener noreferrer">MITNC-1.1</a></div>
+    </footer>
+  </div>
+
+  <script src="./js/main.js" type="module"></script>
+  <script src="../js/theme-toggle.js" defer></script>
+</body>
+</html>
